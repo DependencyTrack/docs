@@ -3102,8 +3102,22 @@ receives the analysis.</p>
 the analysis state <em>Not Set</em>.</p>
 <p>Importing the analysis states <em>False Positive</em>, <em>Not Affected</em>, or <em>Resolved</em> also suppresses the
 finding. No other state changes suppression.</p>
-<p>Each applied decision appends an entry to the finding's audit history with the commenter
-<code>CycloneDX VEX</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Available in 5.3.0 and later</p>
+<p>Earlier versions attribute every entry to the commenter <code>CycloneDX VEX</code>.</p>
+</div>
+<p>Each applied decision appends entries to the finding's audit history. The commenter is the identity
+that uploaded the document:</p>
+<ul>
+<li>A user or a service account: its username.</li>
+<li>A team API key: the name of the key's team.</li>
+</ul>
+<p>When an import changes a finding's analysis, it also appends an entry that identifies the document by
+its <code>serialNumber</code> and <code>version</code>, followed by the names and email addresses in <code>metadata.authors</code>.
+The entry names at most three authors, starting with those the document lists most often, and counts
+the rest, for example <code>and 2 others</code>. It holds at most 255 characters, so it names fewer authors when
+their names are long. Dependency-Track does not verify the authors. An import that changes nothing
+appends no entries.</p>
 
 
 
