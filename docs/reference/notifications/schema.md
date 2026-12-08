@@ -972,6 +972,8 @@ Subject for GROUP_NEW_VULNERABILITIES_SUMMARY notifications.
 | `cvss_v4` | `double` |  | - |
 | `cvss_v4_vector` | `string` |  | - |
 | `is_kev` | `bool` | Whether the vulnerability is known to be exploited. | - |
+| `epss_score` | `double` | EPSS score of the vulnerability, resolved through its CVE alias if necessary. Unset when no EPSS data is available. | - |
+| `epss_percentile` | `double` | EPSS percentile of the vulnerability, resolved through its CVE alias if necessary. Unset when no EPSS data is available. | - |
 
 
 
