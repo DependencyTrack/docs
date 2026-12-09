@@ -4170,7 +4170,7 @@
 
 <h2 id="openid-connect">OpenID Connect<a class="headerlink" href="#openid-connect" title="Permanent link">¶</a></h2>
 <p><span id="dtoidcclient-id"><strong><code>dt.oidc.client-id</code></strong> <a class="headerlink" href="#dtoidcclient-id">¶</a></span></p>
-<p>Defines the client ID to be used for OpenID Connect.  The client ID should be the same as the one configured for the frontend,  and will only be used to validate ID tokens.  </p>
+<p>Defines the client ID to be used for OpenID Connect. Required when OpenID Connect is enabled.  The client ID should be the same as the one configured for the frontend,  and will only be used to validate ID tokens.  </p>
 <table>
 <tbody><tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
 <tr><th>Default</th><td><code>null</code></td></tr>
@@ -4202,7 +4202,7 @@
 </tbody></table>
 
 <p><span id="dtoidcteams-claim"><strong><code>dt.oidc.teams-claim</code></strong> <a class="headerlink" href="#dtoidcteams-claim">¶</a></span></p>
-<p>Defines the name of the claim that contains group memberships or role assignments in the provider's userinfo endpoint.  The claim must be an array of strings, or a comma-delimited string, optionally wrapped in square brackets.  Most public identity providers do not support group or role management.  When using a customizable / on-demand hosted identity provider, name, content, and inclusion in the userinfo endpoint  will most likely need to be configured.  </p>
+<p>Defines the name of the claim that contains group memberships or role assignments  in the ID token or the provider's userinfo endpoint.  The claim must be an array of strings, or a comma-delimited string, optionally wrapped in square brackets.  Most public identity providers do not support group or role management.  When using a customizable / on-demand hosted identity provider, name, content, and inclusion in the userinfo endpoint  will most likely need to be configured.  </p>
 <table>
 <tbody><tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
 <tr><th>Default</th><td><code>groups</code></td></tr>
@@ -4210,7 +4210,7 @@
 </tbody></table>
 
 <p><span id="dtoidcuser-provisioning"><strong><code>dt.oidc.user-provisioning</code></strong> <a class="headerlink" href="#dtoidcuser-provisioning">¶</a></span></p>
-<p>Specifies if mapped OpenID Connect accounts are automatically created upon successful  authentication. When a user logs in with a valid access token but an account has  not been previously provisioned, an authentication failure will be returned.  This allows admins to control specifically which OpenID Connect users can access the  system and which users cannot. When this value is set to true, a local OpenID Connect  user will be created and mapped to the OpenID Connect account automatically. This  automatic provisioning only affects authentication, not authorization.  </p>
+<p>Specifies if mapped OpenID Connect accounts are automatically created upon successful  authentication. When a user logs in with a valid ID token but an account has  not been previously provisioned, an authentication failure will be returned.  This allows admins to control specifically which OpenID Connect users can access the  system and which users cannot. When this value is set to true, a local OpenID Connect  user will be created and mapped to the OpenID Connect account automatically. This  automatic provisioning only affects authentication, not authorization.  </p>
 <table>
 <tbody><tr><th>Type</th><td style="border-width: 0"><code>boolean</code></td></tr>
 <tr><th>Default</th><td><code>false</code></td></tr>
@@ -4218,7 +4218,7 @@
 </tbody></table>
 
 <p><span id="dtoidcusername-claim"><strong><code>dt.oidc.username-claim</code></strong> <a class="headerlink" href="#dtoidcusername-claim">¶</a></span></p>
-<p>Defines the name of the claim that contains the username in the provider's userinfo endpoint.  Common claims are <code>name</code>, <code>username</code>, <code>preferred_username</code> or <code>nickname</code>.  See also:  </p><ul>  <li>https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse</li>  </ul>  <p></p>
+<p>Defines the name of the claim that contains the username in the ID token or the provider's userinfo endpoint.  Common claims are <code>name</code>, <code>username</code>, <code>preferred_username</code> or <code>nickname</code>.  See also:  </p><ul>  <li>https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse</li>  </ul>  <p></p>
 <table>
 <tbody><tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
 <tr><th>Default</th><td><code>name</code></td></tr>
