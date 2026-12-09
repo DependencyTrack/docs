@@ -1535,7 +1535,7 @@ Defines whether Prometheus metrics will be exposed.  If enabled, metrics will be
 
 <span id="dtoidcclient-id">**`dt.oidc.client-id`** [¶](#dtoidcclient-id){ .headerlink }</span>
 
-Defines the client ID to be used for OpenID Connect.  The client ID should be the same as the one configured for the frontend,  and will only be used to validate ID tokens.  
+Defines the client ID to be used for OpenID Connect. Required when OpenID Connect is enabled.  The client ID should be the same as the one configured for the frontend,  and will only be used to validate ID tokens.  
 
 <table>
 <tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
@@ -1575,7 +1575,7 @@ This option will ensure that team memberships for OpenID Connect users are dynam
 
 <span id="dtoidcteams-claim">**`dt.oidc.teams-claim`** [¶](#dtoidcteams-claim){ .headerlink }</span>
 
-Defines the name of the claim that contains group memberships or role assignments in the provider's userinfo endpoint.  The claim must be an array of strings, or a comma-delimited string, optionally wrapped in square brackets.  Most public identity providers do not support group or role management.  When using a customizable / on-demand hosted identity provider, name, content, and inclusion in the userinfo endpoint  will most likely need to be configured.  
+Defines the name of the claim that contains group memberships or role assignments  in the ID token or the provider's userinfo endpoint.  The claim must be an array of strings, or a comma-delimited string, optionally wrapped in square brackets.  Most public identity providers do not support group or role management.  When using a customizable / on-demand hosted identity provider, name, content, and inclusion in the userinfo endpoint  will most likely need to be configured.  
 
 <table>
 <tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
@@ -1585,7 +1585,7 @@ Defines the name of the claim that contains group memberships or role assignment
 
 <span id="dtoidcuser-provisioning">**`dt.oidc.user-provisioning`** [¶](#dtoidcuser-provisioning){ .headerlink }</span>
 
-Specifies if mapped OpenID Connect accounts are automatically created upon successful  authentication. When a user logs in with a valid access token but an account has  not been previously provisioned, an authentication failure will be returned.  This allows admins to control specifically which OpenID Connect users can access the  system and which users cannot. When this value is set to true, a local OpenID Connect  user will be created and mapped to the OpenID Connect account automatically. This  automatic provisioning only affects authentication, not authorization.  
+Specifies if mapped OpenID Connect accounts are automatically created upon successful  authentication. When a user logs in with a valid ID token but an account has  not been previously provisioned, an authentication failure will be returned.  This allows admins to control specifically which OpenID Connect users can access the  system and which users cannot. When this value is set to true, a local OpenID Connect  user will be created and mapped to the OpenID Connect account automatically. This  automatic provisioning only affects authentication, not authorization.  
 
 <table>
 <tr><th>Type</th><td style="border-width: 0"><code>boolean</code></td></tr>
@@ -1595,7 +1595,7 @@ Specifies if mapped OpenID Connect accounts are automatically created upon succe
 
 <span id="dtoidcusername-claim">**`dt.oidc.username-claim`** [¶](#dtoidcusername-claim){ .headerlink }</span>
 
-Defines the name of the claim that contains the username in the provider's userinfo endpoint.  Common claims are `name`, `username`, `preferred_username` or `nickname`.  See also:  <ul>  <li>https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse</li>  </ul>  
+Defines the name of the claim that contains the username in the ID token or the provider's userinfo endpoint.  Common claims are `name`, `username`, `preferred_username` or `nickname`.  See also:  <ul>  <li>https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse</li>  </ul>  
 
 <table>
 <tr><th>Type</th><td style="border-width: 0"><code>string</code></td></tr>
