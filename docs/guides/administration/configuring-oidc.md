@@ -7,16 +7,30 @@ Dependency-Track supports SSO via [OpenID Connect](https://openid.net/specs/open
 !!! note "Frontend configuration required"
     OIDC requires configuration on both the **API server** and the **frontend**.
     The API server validates tokens, while the frontend initiates the OIDC flow.
-    Configure both with the same issuer and client ID.
+    Configure both with the same issuer and client ID. Until you set
+    `dt.oidc.client-id`, the API server reports OIDC as unavailable, and the
+    login page does not show the OIDC login button.
 
 ## Authentication flow
 
 The frontend redirects the user to the identity provider's authorization
-endpoint. After the user authenticates, the IdP returns an ID token to the
-frontend, which forwards it to the API server for validation. The API server
-verifies the token against the IdP's discovery endpoint and extracts the
-username from the configured claim. With user provisioning enabled,
-Dependency-Track creates the account automatically on first login.
+endpoint. After the user authenticates, the IdP returns an ID token and an
+access token to the frontend, which forwards both to the API server.
+
+The API server authenticates the user based on the ID token. It verifies the
+token's signature with the keys the IdP publishes, and checks that the issuer
+matches `dt.oidc.issuer` and the audience matches `dt.oidc.client-id`. It
+then reads the username and, with team synchronisation enabled, the teams
+from the configured claims.
+
+If the ID token lacks any of the configured claims, the API server requests
+them from the IdP's userinfo endpoint with the access token. It rejects the
+login if the `sub` claim in the userinfo response differs from the one in the
+ID token, as the [OIDC specification](https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse)
+requires.
+
+With user provisioning enabled, Dependency-Track creates the account
+automatically on first login.
 
 ## Prerequisites
 
