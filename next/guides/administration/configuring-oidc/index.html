@@ -1997,6 +1997,8 @@
       
         
       
+        
+      
     
     
     
@@ -2054,6 +2056,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrading/v5.2.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading to v5.2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -2941,15 +2971,26 @@
 <p class="admonition-title">Frontend configuration required</p>
 <p><abbr title="OpenID Connect">OIDC</abbr> requires configuration on both the <strong>API server</strong> and the <strong>frontend</strong>.
 The API server validates tokens, while the frontend initiates the <abbr title="OpenID Connect">OIDC</abbr> flow.
-Configure both with the same issuer and client ID.</p>
+Configure both with the same issuer and client ID. Until you set
+<code>dt.oidc.client-id</code>, the API server reports <abbr title="OpenID Connect">OIDC</abbr> as unavailable, and the
+login page does not show the <abbr title="OpenID Connect">OIDC</abbr> login button.</p>
 </div>
 <h2 id="authentication-flow">Authentication flow<a class="headerlink" href="#authentication-flow" title="Permanent link">¶</a></h2>
 <p>The frontend redirects the user to the identity provider's authorization
-endpoint. After the user authenticates, the <abbr title="Identity Provider">IdP</abbr> returns an ID token to the
-frontend, which forwards it to the API server for validation. The API server
-verifies the token against the <abbr title="Identity Provider">IdP</abbr>'s discovery endpoint and extracts the
-username from the configured claim. With user provisioning enabled,
-Dependency-Track creates the account automatically on first login.</p>
+endpoint. After the user authenticates, the <abbr title="Identity Provider">IdP</abbr> returns an ID token and an
+access token to the frontend, which forwards both to the API server.</p>
+<p>The API server authenticates the user based on the ID token. It verifies the
+token's signature with the keys the <abbr title="Identity Provider">IdP</abbr> publishes, and checks that the issuer
+matches <code>dt.oidc.issuer</code> and the audience matches <code>dt.oidc.client-id</code>. It
+then reads the username and, with team synchronisation enabled, the teams
+from the configured claims.</p>
+<p>If the ID token lacks any of the configured claims, the API server requests
+them from the <abbr title="Identity Provider">IdP</abbr>'s userinfo endpoint with the access token. It rejects the
+login if the <code>sub</code> claim in the userinfo response differs from the one in the
+ID token, as the <a href="https://openid.net/specs/openid-connect-core-1_0.html#UserInfoResponse"><abbr title="OpenID Connect">OIDC</abbr> specification</a>
+requires.</p>
+<p>With user provisioning enabled, Dependency-Track creates the account
+automatically on first login.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
 <ul>
 <li>An <abbr title="OpenID Connect">OIDC</abbr>-compatible identity provider with a configured client (app).</li>
