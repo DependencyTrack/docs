@@ -10,6 +10,7 @@ Breaking and otherwise notable changes for each release, with any manual steps t
 
 ## Related guides
 
+- [Supported versions](../../reference/supported-versions.md): which release lines receive bug fixes and security fixes, and for how long.
 - [Upgrading running instances](../administration/upgrading-instances.md): rolling upgrade of a running cluster without planned downtime.
 - [Migrating from v4 to v5](../administration/migrating-from-v4.md): one-shot data migration from v4 (PostgreSQL or Microsoft SQL Server) into v5 (PostgreSQL only).
 

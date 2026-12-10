@@ -5,6 +5,7 @@ nav:
   - API: api
   - Configuration: configuration
   - Container images: container-images.md
+  - Supported versions: supported-versions.md
   - Datasources: datasources
   - Notifications: notifications
   - Vulnerability analysis:
