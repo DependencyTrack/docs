@@ -2,6 +2,7 @@ title: User guides
 nav:
   - index.md
   - uploading-boms.md
+  - exporting-sboms.md
   - organizing-projects.md
   - managing-project-versions.md
   - managing-component-policies.md

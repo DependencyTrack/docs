@@ -3,6 +3,7 @@
 *[CEL]: Common Expression Language
 *[CISA]: Cybersecurity and Infrastructure Security Agency
 *[CPE]: Common Platform Enumeration, a structured naming scheme for software products
+*[CSV]: Comma-Separated Values
 *[CVSS]: Common Vulnerability Scoring System
 *[DEK]: Data Encryption Key
 *[ENISA]: European Union Agency for Cybersecurity
