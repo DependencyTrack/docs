@@ -188,6 +188,7 @@ keytool
 kubeadm
 kubelet
 npm
+pnpm
 px
 sAMAccountName
 stdout
