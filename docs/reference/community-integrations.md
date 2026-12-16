@@ -55,6 +55,7 @@ own tools and automation scripts.
 | Tool | Description | Link |
 |:-----|:------------|:-----|
 | dtapac | Policy-as-code for Dependency-Track via OPA | [GitHub](https://github.com/nscuro/dtapac) |
+| opencbom | Adds data about cryptography in packages to an SBOM before upload | [opencbom.com](https://opencbom.com/articles/dependency-track/) |
 | sbomify | SBOM enrichment and sharing | [sbomify.com](https://sbomify.com) |
 
 ---

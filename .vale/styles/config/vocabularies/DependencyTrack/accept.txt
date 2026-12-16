@@ -188,6 +188,7 @@ keytool
 kubeadm
 kubelet
 npm
+opencbom
 pnpm
 px
 sAMAccountName
