@@ -95,9 +95,10 @@ services:
 string as the OpenID Connect login button label. When it is empty, the
 button shows the default OpenID logo.
 
-When you open a page without an active session, the frontend starts the OIDC
-login automatically. To log in as a managed or LDAP user instead, open `/login`
-directly.
+When you open a page that requires a login without an active session, the
+frontend redirects you to the login page and starts the OIDC login automatically.
+Opening `/login` directly doesn't start it, so use that to log in as a managed or
+LDAP user.
 
 The frontend defaults to the `code` flow ([authorization code](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
 with [PKCE](https://datatracker.ietf.org/doc/html/rfc7636)), which works with
