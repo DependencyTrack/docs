@@ -55,6 +55,7 @@ own tools and automation scripts.
 | Tool | Description | Link |
 |:-----|:------------|:-----|
 | dtapac | Policy-as-code for Dependency-Track via OPA | [GitHub](https://github.com/nscuro/dtapac) |
+| ehbom | [Review a correction to a CycloneDX BOM and retry the upload](../tutorials/recovering-a-bom-upload.md) | [GitHub](https://github.com/EmbedHarbor/ehbom) |
 | sbomify | SBOM enrichment and sharing | [sbomify.com](https://sbomify.com) |
 
 ---
